@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- Адаптивность: сайт корректно масштабируется на телефонах и планшетах -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Название студии — одностраничный сайт</title>
+  <meta name="description" content="Одностраничный сайт, свёрстанный по референс-макету: светлый монохром, крупная типографика, тёмная плашка внизу.">
+
+  <!-- Все стили в одном файле; цвета и размеры меняются в блоке :root -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ====================================================================
+       ШАПКА (0–74px в макете): логотип слева, мелкое капс-меню справа
+       ==================================================================== -->
+  <header class="site-header" id="header">
+    <div class="container site-header__inner">
+      <!-- LOGO: замените текст на название проекта -->
+      <a class="logo" href="#top">Studio&nbsp;Name</a>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <a href="#about">О нас</a>
+        <a href="#works">Работы</a>
+        <a href="#process">Процесс</a>
+        <a href="#journal">Журнал</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+
+      <!-- Кнопка мобильного меню (видна только на узких экранах) -->
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">
+        <span></span>
+        <span class="visually-hidden" style="position:absolute;left:-9999px">Меню</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ==================================================================
+         HERO — двухколоночная композиция 46% / 54%
+         Слева: метка + крупный заголовок + короткий текст + ссылка
+         Справа: большое фото с маленькой «врезкой» в углу
+         ================================================================== -->
+    <section class="hero" id="about">
+      <div class="container hero__grid">
+
+        <div class="hero__copy">
+          <p class="label label--accent">Пространство · Свет · Материал</p>
+
+          <!-- H1: главный заголовок. <em> даёт курсивную строку-акцент -->
+          <h1 class="hero__title">Тихая архитектура <em>повседневных</em> вещей</h1>
+
+          <p class="hero__text">
+            Мы делаем интерьеры и графические системы, которые не спорят
+            с человеком. Ровные плоскости, естественный свет и один
+            тёплый акцент — всё остальное лишнее.
+          </p>
+
+          <div class="hero__meta">
+            <a class="btn" href="#works">Смотреть работы</a>
+            <span class="hero__index">(01 / 06)</span>
+          </div>
+        </div>
+
+        <!-- ФОТО: замените содержимое .media на <img src="ваше.jpg" alt=""> -->
+        <figure class="hero__media">
+          <div class="media">
+            <!-- <img src="images/hero.jpg" alt="Интерьер с естественным светом"> -->
+          </div>
+
+          <!-- Маленькая врезка-квадрат, наезжающая на основное фото -->
+          <div class="hero__inset">
+            <!-- <img src="images/detail.jpg" alt="Деталь"> -->
+          </div>
+
+          <figcaption class="caption">Проект «Дом у воды», 2026 — съёмка: имя фотографа</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         STATEMENT — выносная крупная строка под hero (левая колонка — сама
+         фраза, правая — короткий комментарий)
+         ================================================================== -->
+    <section class="statement">
+      <div class="container statement__grid">
+        <p class="statement__text">«Хороший дизайн заметен только тогда, когда его убирают.»</p>
+        <div class="statement__note">
+          <hr class="rule rule--accent">
+          <p>
+            Каждый проект начинается с инвентаризации: что действительно нужно
+            человеку в этом пространстве. Дальше — только материалы, свет
+            и пропорции.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         GALLERY — сетка изображений «лесенкой»: три колонки, чётные
+         элементы опущены вниз (как в средней части макета)
+         ================================================================== -->
+    <section class="gallery" id="works">
+      <div class="container">
+
+        <div class="gallery__head">
+          <h2 class="gallery__title">Избранные работы</h2>
+          <p class="label" style="margin:0">2024 — 2026</p>
+        </div>
+
+        <div class="gallery__grid">
+          <!-- Карточка 1 -->
+          <article class="gallery__item gallery__item--tall">
+            <div class="media"><!-- <img src="images/work-1.jpg" alt="Проект 1"> --></div>
+            <p class="caption"><strong>Проект 01.</strong> Квартира в старом фонде</p>
+          </article>
+
+          <!-- Карточка 2 -->
+          <article class="gallery__item">
+            <div class="media"><!-- <img src="images/work-2.jpg" alt="Проект 2"> --></div>
+            <p class="caption"><strong>Проект 02.</strong> Кофейня «Полдень»</p>
+          </article>
+
+          <!-- Карточка 3 -->
+          <article class="gallery__item">
+            <div class="media media--dark"><!-- <img src="images/work-3.jpg" alt="Проект 3"> --></div>
+            <p class="caption"><strong>Проект 03.</strong> Частный дом, лес</p>
+          </article>
+
+          <!-- Карточка 4 -->
+          <article class="gallery__item gallery__item--tall">
+            <div class="media"><!-- <img src="images/work-4.jpg" alt="Проект 4"> --></div>
+            <p class="caption"><strong>Проект 04.</strong> Студия керамики</p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         TEXT-COLUMNS — три колонки текста (как текстовый блок в макете)
+         ================================================================== -->
+    <section class="text-cols" id="journal">
+      <div class="container text-cols__grid">
+
+        <div class="text-cols__col">
+          <p class="label">Подход</p>
+          <p>
+            Мы работаем небольшими командами и берём не больше четырёх
+            проектов в год. Это позволяет вести объект от первого эскиза
+            до финальной расстановки мебели.
+          </p>
+        </div>
+
+        <div class="text-cols__col">
+          <p class="label">Материалы</p>
+          <p>
+            В основе — штукатурка, дуб, стекло и металл без покрытия.
+            Материалы подбираются так, чтобы красиво стареть: патина
+            считается частью результата.
+          </p>
+        </div>
+
+        <div class="text-cols__col">
+          <p class="label">Свет</p>
+          <p>
+            Дневной свет проектируется первым. Искусственный лишь
+            поддерживает его после захода солнца — тёплым, нижним,
+            без резких теней.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SPLIT — широкое изображение + нумерованный список процессов
+         ================================================================== -->
+    <section class="split" id="process">
+      <div class="container split__grid">
+
+        <div class="media media--wide"><!-- <img src="images/process.jpg" alt="Рабочий процесс"> --></div>
+
+        <div class="split__content">
+          <p class="label">Как мы работаем</p>
+          <h2>Четыре шага<br>до готового интерьера</h2>
+          <ol class="numlist">
+            <li>Знакомство и обмер помещения</li>
+            <li>Концепция, референсы, планировки</li>
+            <li>Рабочая документация и комплектация</li>
+            <li>Авторский надзор и сдача объекта</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         PLAQUE — полноширинная тёмная плашка (главный контраст макета,
+         ~y1400–1590). Текст светлый, сверху тонкая тёплая полоса.
+         ================================================================== -->
+    <section class="plaque" id="contact">
+      <div class="container plaque__grid">
+        <div>
+          <p class="label label--light">Начнём проект</p>
+          <h2>Расскажите о пространстве — вернёмся с идеями в течение трёх дней</h2>
+        </div>
+        <div>
+          <p>
+            Пишите на почту или звоните: отвечаем сами, без ассистентов
+            и брифов на сорок вопросов.
+          </p>
+          <a class="btn" href="mailto:hello@studio.name">hello@studio.name</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       НИЖНЯЯ ЧАСТЬ — четыре колонки ссылок + строка копирайта
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+
+      <div class="footer-cols">
+        <div>
+          <h4>Студия</h4>
+          <ul>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#process">Процесс</a></li>
+            <li><a href="#">Команда</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Услуги</h4>
+          <ul>
+            <li><a href="#">Интерьеры</a></li>
+            <li><a href="#">Графические системы</a></li>
+            <li><a href="#">Консультация</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Соцсети</h4>
+          <ul>
+            <li><a href="#">Telegram</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Behance</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <ul>
+            <li><a href="mailto:hello@studio.name">hello@studio.name</a></li>
+            <li><a href="tel:+70000000000">+7 000 000-00-00</a></li>
+            <li><a href="#">Москва, ул. Пример, 1</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Studio Name</span>
+        <span>Все права защищены</span>
+        <a href="#top">Наверх ↑</a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Мини-скрипт: только открытие/закрытие мобильного меню -->
+  <script>
+    (function () {
+      var header = document.getElementById('header');
+      var toggle = document.getElementById('navToggle');
+      if (!toggle || !header) return;
+      toggle.addEventListener('click', function () {
+        var open = header.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      // Закрываем меню после перехода по ссылке
+      document.getElementById('nav').addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          header.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
